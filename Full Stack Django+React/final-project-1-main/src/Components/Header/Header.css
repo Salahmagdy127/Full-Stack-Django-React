@@ -1,0 +1,232 @@
+:root {
+  --primary-color: #ffffff; 
+  --text-color: #111111;
+  --bg-white: #ffffff;
+  --transition: 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  --accent-color: #2b94f0;
+}
+
+.glass-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 40px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 2000;
+  background-color: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.03);
+  transition: padding 0.3s ease;
+}
+
+.logo-brand {
+  font-size: 2.2rem;
+  font-weight: 800;
+  margin: 0;
+  background: linear-gradient(45deg, #111, #444);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: -1px;
+}
+
+.nav-list {
+  display: flex;
+  gap: 35px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-link {
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 1.05rem;
+  color: #555;
+  transition: var(--transition);
+  position: relative;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: -5px;
+  left: 0;
+  background-color: var(--accent-color);
+  transition: width 0.3s ease;
+}
+
+.nav-link:hover {
+  color: var(--text-color) !important;
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+.search-container {
+  position: relative;
+  display: none;
+}
+
+@media (min-width: 992px) {
+  .search-container { display: block; width: 280px; }
+}
+
+.search-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.search-input-premium {
+  width: 100%;
+  border-radius: 30px;
+  padding: 10px 20px 10px 45px;
+  border: 1px solid #e0e0e0;
+  background: #f8f9fa;
+  outline: none;
+  font-size: 0.95rem;
+  transition: var(--transition);
+}
+
+.search-input-premium:focus {
+  background: #fff;
+  border-color: var(--accent-color);
+  box-shadow: 0 0 0 4px rgba(43, 148, 240, 0.1);
+}
+
+.search-icon {
+  position: absolute;
+  left: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #888;
+  font-size: 1rem;
+  z-index: 2;
+}
+
+.cart-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 45px;
+  height: 45px;
+  background: #f8f9fa;
+  border-radius: 50%;
+  transition: var(--transition);
+}
+
+.cart-wrapper:hover {
+  background: var(--text-color);
+}
+
+.cart-wrapper:hover .cart-icon {
+  color: #fff;
+}
+
+.cart-icon {
+  font-size: 1.2rem;
+  cursor: pointer;
+  color: var(--text-color);
+  transition: var(--transition);
+}
+
+.cart-badge {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  background-color: #ff4757;
+  color: white;
+  border-radius: 50%;
+  min-width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: bold;
+  border: 2px solid #fff;
+}
+
+/* الموبايل */
+.mobile-menu-btn {
+  display: none;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+@media (max-width: 991px) {
+  .desktop-nav, .search-container {
+    display: none;
+  }
+  .mobile-menu-btn {
+    display: block;
+    color: var(--text-color);
+  }
+  .glass-header {
+    padding: 15px 20px;
+  }
+}
+
+.mobile-sidebar {
+  position: fixed;
+  top: 60px; /* متناسق مع طول الهيدر */
+  left: -260px;
+  width: 250px;
+  height: calc(100vh - 60px);
+  background: var(--bg-white);
+  transition: var(--transition);
+  padding: 20px;
+  box-shadow: 2px 0 15px rgba(0,0,0,0.1);
+  z-index: 2001;
+}
+
+.mobile-sidebar.open {
+  left: 0;
+}
+
+.mobile-nav-list {
+  list-style: none;
+  padding: 0;
+}
+
+.mobile-nav-item {
+  margin-bottom: 20px;
+}
+
+.mobile-nav-item a {
+  text-decoration: none;
+  color: var(--text-color);
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  background: rgba(0,0,0,0.6);
+  backdrop-filter: blur(4px);
+  z-index: 1500;
+}
+
+.header-spacer {
+  padding-top: 85px;
+}

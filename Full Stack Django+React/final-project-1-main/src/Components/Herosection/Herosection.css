@@ -1,0 +1,171 @@
+.container{
+  padding-top: 10px;
+}
+.hero-card {
+  background-image: url("../assests/images/pexels-olly-3760280.jpg"); 
+  background-size: cover;
+  background-position: center;
+  color: #fff;
+  height: 80vh;
+  border-radius: 10px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-card2 {
+  background-image: url("../assests/images/women.jpg"); 
+  background-size: cover;
+  background-position: center;
+  height: 80vh;
+  border-radius: 10px;
+  position: relative;
+  overflow: hidden;
+  color: #fff;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.3) 100%);
+}
+
+.hero-content { 
+  position: relative;
+  z-index: 2;
+  max-width: 50%;
+  padding: 40px;
+  margin-left: 60px;
+  border-radius: 20px;
+  animation: slideInLeft 1s ease-out;
+}
+
+.glass-effect {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+}
+
+.badge-new {
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.2);
+  padding: 5px 15px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: bold;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+
+.hero-title {
+  font-size: 4rem;
+  letter-spacing: 2px;
+  margin: 10px 0;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+}
+
+.hero-subtitle {
+  font-size: 22px;
+  color: #f8f9fa;
+  margin-bottom: 15px;
+}
+
+.hero-desc {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  opacity: 0.9;
+  margin-bottom: 30px;
+}
+
+.hero-actions .btn {
+  border-radius: 30px;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.hero-actions .btn-outline-light:hover {
+  background: white;
+  color: #111;
+  transform: translateY(-3px);
+}
+
+.hero-actions .btn-light:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(255,255,255,0.3);
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* شاشات كبيرة */
+@media (min-width: 992px) {
+  .hero-title {
+    font-size: 5rem;
+  }
+  .hero-subtitle {
+    font-size: 28px;
+  }
+  .hero-desc {
+    font-size: 1.25rem;
+  }
+}
+
+/* للموبايل */
+@media (max-width: 768px) {
+  .hero-content {
+    max-width: 90%;
+    margin-left: 20px;
+    padding: 20px;
+  }
+  .hero-title {
+    font-size: 3rem;
+  }
+  .hero-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .hero-actions .btn {
+    width: 100%;
+    margin-right: 0 !important;
+  }
+}
+.features-bar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr); /* 4 أعمدة متساوية */
+  gap: 15px; /* مسافة بين كل كارت */
+}
+
+.feature {
+  background: #fff;
+  border: 1px solid #eee;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  transition: 0.3s ease;
+}
+
+.feature:hover {
+  transform: translateY(-5px);
+}
+
+.feature h5 {
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.feature p {
+  margin: 0;
+  font-size: 14px;
+}
